@@ -81,6 +81,11 @@ tests/                      # Unit/integration/e2e test suite
 test_enhanced_features.py   # npm test compatibility runner
 ```
 
+## Housekeeping
+- Delete stale packaging output (`build/`, `dist/`, `wheels/`, `*.egg-info`) once a build is verified; keep only the latest release build.
+- Delete scratch output from manual or test runs: `test_artifacts/`, generated `*.docx` and `*.pdf` (from `convert_to_pdf`), `*.protection`/`*.signature` sidecars, `*.tmp`, and `~$*.docx` lock files. Never touch `tests/fixtures/`.
+- When tools, guardrail env vars, versions, or setup change, update `README.md`, this file (tool count, version, env var list), `smithery.yaml`, and `claude_desktop_config.json` in the same change; remove superseded notes rather than appending new ones.
+
 ## CI
 - Workflow: `.github/workflows/tests.yml`
 - Jobs:
